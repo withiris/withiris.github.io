@@ -1,9 +1,9 @@
 // 测试服（beta/ 文件夹）和正式版在同一个网站下，缓存是共用的：各用各的名字，更新时只清自己那一家的旧缓存
-const B=true||/\/beta\/$/.test(self.registration.scope),F='rain2-',C=F+'5c15c33b',V="12-11 16:31 · bac724e · 5c15c33b",mine=k=>k.startsWith(F)&&(B||!k.startsWith('yuji-beta-'));
+const B=true||/\/beta\/$/.test(self.registration.scope),F='rain2-',C=F+'ebd2faaf',V="12-11 19:08 · e10fd6d · ebd2faaf",mine=k=>k.startsWith(F)&&(B||!k.startsWith('yuji-beta-'));
 // 装的时候：首页、manifest、小图标和首屏脚本必须都存上（有一个取不到就这次不装，旧的离线版照常用，下次再装）；
 // 别的页面脚本和大图标一个一个存，哪个失败就跳过（打开那页时再取）。小岛脚本和光影文件不预存，第一次真画小岛时取到就存下（下面 fetch 里存）。
 // 文件名带内容指纹的（app-/c-/isle-…js）上一版缓存里有就直接拿来用，不再下载一遍
-const REQ=["./","manifest.webmanifest","icon-192.png","app-HPH5DORO.js","c-C7Y3BEFT.js","c-LGLDUTOD.js","c-CKPSUMAH.js","c-M5DTVU7L.js","c-FPMXGGNG.js","c-GXYRG5RS.js","c-UP26QWII.js","c-2HYPVZ5Z.js","c-OW7RDFYY.js","c-YJZCQ63A.js","c-HM5FMPIS.js"],OPT=["icon-512.png","c-LKPWRKKV.js","c-HMQLNO66.js","c-YESYU7IP.js","c-7JXVCF4R.js","c-AY6QBBPT.js","c-OW4L4BZ2.js","c-EWUNLC2Q.js","c-WJXS6DDY.js","c-BTF2TMXR.js","c-UYHRT3FC.js","c-I45P73IK.js","c-327IQDUG.js","c-SWPRCFTN.js","c-YLJBPPVP.js","c-CJARETO3.js","c-7TFS7IOO.js","c-JIJUKVIM.js","c-SMV5KDO2.js","c-UNEX2L3A.js","c-ZT4ZOARO.js","c-V7XX7TLN.js","c-PVBVI2XD.js","c-IBJHYELK.js","c-BILFOWSE.js","c-REWMP7WO.js"],
+const REQ=["./","manifest.webmanifest","icon-192.png","app-PXKBI7ZU.js","c-ZH3EXKZS.js","c-JVIAPLD5.js","c-FR3W4CPR.js","c-MUML52CU.js","c-FCIHJAW4.js","c-22NQAC7K.js","c-GXYRG5RS.js","c-22GOCWMO.js","c-G7EXJDKY.js","c-DSSA34PX.js","c-UBMSMACR.js","c-3QY6UO7K.js","c-IP6G3O4M.js"],OPT=["icon-512.png","c-J7ADUYYS.js","c-MSNZANK6.js","c-Y7UJE63N.js","c-D2WBKGHD.js","c-4VQGTQXA.js","c-6JGXT53U.js","c-WLRQO5CM.js","c-BBCU6JDZ.js","c-3MUOP7AC.js","c-3YIVRMG7.js","c-ZMVIWRJF.js","c-PZHMN4HL.js","c-TZ2W6EPM.js","c-R2PEF7K3.js","c-IIQPOS5H.js","c-ULSFOPH6.js","c-SRKKFF7S.js","c-KZGAODDA.js","c-ZZ6GVEEX.js","c-EF2WUTCN.js","c-LJJEAZ44.js","c-ECRSCIOR.js","c-GLRV25YG.js","c-I7XLUMEJ.js"],
 get=u=>(/^(app|c|isle)-[0-9A-Za-z]+\.js$/.test(u)?caches.match(u):Promise.resolve()).then(m=>m||fetch(new Request(u,{cache:'reload'})).then(r=>{if(!r.ok)throw new Error(u);return r}));
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(REQ.map(u=>get(u).then(r=>c.put(u,r)))).then(()=>Promise.allSettled(OPT.map(u=>get(u).then(r=>c.put(u,r)))))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&mine(k)).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
@@ -11,7 +11,7 @@ self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.
 // 打开 app（导航请求）时网络 3.5 秒还没回就先用存着的那份：地铁里、信号一格时不再白屏干等；网络回来的新版照样存下，下次打开就是新的。
 // 只有打开页面时才拿首页兜底，别的文件（光影、图标）取不到就算取不到，不拿一页 HTML 冒充
 // 正式版的缓存不接管测试服（beta/）的请求；退回缓存时只在自己这一家的缓存里找，正式版和测试服不会串。打开页面（带 ?add= 之类参数的也一样）统一存在 './' 这一个键下
-self.addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url);if(q.method!=='GET'||u.origin!==location.origin)return;if(!B&&/^beta\d*\//.test(u.pathname.slice(new URL(self.registration.scope).pathname.length)))return;const nav=q.mode==='navigate';
+self.addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url);if(q.method!=='GET'||u.origin!==location.origin)return;if(!B&&/^beta\d*\//.test(u.pathname.slice(new URL(self.registration.scope).pathname.length)))return;if(u.pathname.endsWith('/gpt-status.json'))return;const nav=q.mode==='navigate';
 // 文件名带内容指纹的脚本和光影文件内容永远不变：缓存里有就直接用（网慢时不卡在这里），没有才去网站取
 if(/\/((app|c|isle)-[0-9A-Za-z]+\.js|bake-[\w-]+\.bin)$/.test(u.pathname)){e.respondWith(caches.open(C).then(c=>c.match(q,{ignoreSearch:true})).then(m=>m||caches.match(q,{ignoreSearch:true})).then(m=>m||fetch(q).then(r=>{if(r.ok){const cp=r.clone();e.waitUntil(caches.open(C).then(c=>c.put(q,cp)).catch(()=>{}))}return r})));return}
 const net=()=>fetch(q.url,{cache:'no-cache',credentials:'same-origin'}).then(r=>{if(r.ok&&!r.redirected){const cp=r.clone();e.waitUntil(caches.open(C).then(c=>c.put(nav?'./':q,cp)).catch(()=>{}))}return r.redirected?new Response(r.body,{status:r.status,statusText:r.statusText,headers:r.headers}):r});
