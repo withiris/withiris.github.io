@@ -1,20 +1,58 @@
 // 测试服（beta/ 文件夹）和正式版在同一个网站下，缓存是共用的：各用各的名字，更新时只清自己那一家的旧缓存
-const B=true||/\/beta\/$/.test(self.registration.scope),F='rain2-',C=F+'8abf65e8',V="8abf65e8",mine=k=>k.startsWith(F)&&(B||!k.startsWith('yuji-beta-'));
+const B=true||/\/beta\/$/.test(self.registration.scope),F='rain2-',C=F+'66bf5c58',V="66bf5c58",mine=k=>k.startsWith(F)&&(B||!k.startsWith('yuji-beta-'));
 // 装的时候：首页、manifest、小图标和首屏脚本必须都存上（有一个取不到就这次不装，旧的离线版照常用，下次再装）；
 // 别的页面脚本和大图标一个一个存，哪个失败就跳过（打开那页时再取）。小岛脚本和光影文件不预存，第一次真画小岛时取到就存下（下面 fetch 里存）。
 // 文件名带内容指纹的（app-/c-/isle-…js）上一版缓存里有就直接拿来用，不再下载一遍
-const REQ=["./","manifest.webmanifest","icon-192.png","app-NRRX2O2N.js","c-ZH3EXKZS.js","c-JVIAPLD5.js","c-FR3W4CPR.js","c-MUML52CU.js","c-FCIHJAW4.js","c-KPD2NUBN.js","c-GXYRG5RS.js","c-22GOCWMO.js","c-G7EXJDKY.js","c-DSSA34PX.js","c-UBMSMACR.js","c-3QY6UO7K.js","c-IP6G3O4M.js"],OPT=["icon-512.png","c-J7ADUYYS.js","c-PBCAIHHJ.js","c-Y7UJE63N.js","c-D2WBKGHD.js","c-4VQGTQXA.js","c-6JGXT53U.js","c-WLRQO5CM.js","c-BBCU6JDZ.js","c-3MUOP7AC.js","c-3YIVRMG7.js","c-ZMVIWRJF.js","c-PZHMN4HL.js","c-TZ2W6EPM.js","c-R2PEF7K3.js","c-IIQPOS5H.js","c-ULSFOPH6.js","c-SRKKFF7S.js","c-WWDYYHZD.js","c-ECE45B33.js","c-VDLEA7CI.js","c-7574QU4C.js","c-ECRSCIOR.js","c-GLRV25YG.js","c-I7XLUMEJ.js"],
+const HASH={"./":"e44d8666580088d66645499bfa4214c3248cd6dde60ac0dc171065f3022492c3","manifest.webmanifest":"2646845bf16c2c6d5a8b42b94594b2600b3fd6424e76611f16a3f2e0bd0421a5","icon-192.png":"19bf418d8fc82182173481992ac47b573c1282f1f887c14db669f8c93f25a065","app-E6SKTOAH.js":"3744564e257bb04099aea643b6778c5eaab6349d19d6198aadf2883eedffcebc","c-PHLEIAJR.js":"f9a28519ca31ac4c0823fd498fe6eaa9aa23aea37ce83d9de22c1d5c69b23a81","c-7I2NQ63A.js":"9f454cdcde24f1fd958ad61ee4bf20a2a9bcf95e5b9fcbf4b2806b936cf13127","c-EG2FS7T7.js":"ae5d071f220e3a935f9377f926bd74b9f2a1f64f23eda36f7328c6c0eefa0737","c-VKPHCGHY.js":"f2924c2b335e27dfeba662cb81eaf03650b1c2f2e957f3b49a4b4c96bcff2a6a","c-TENEKCJ6.js":"b44df16178c789a34f98e9b3a1334dcc00db2d7bed00656fc6b909cb5375b1da","c-GFU3NSAX.js":"02ac551f5bebebfacdd50e11b11cf0aacdd3ef78f0ac1b12101c511e0b8ea28b","c-GXYRG5RS.js":"837c69360ac3a4e0c582b28737ac3fdf3821ced70cd0616a9da6686a1115959f","c-N7Z2WIAD.js":"7862b4c83831f12f95001e0504e34774715ca4c6f45e4f97179fef519dd8c476","c-MLC5LSVW.js":"ee2df86817f16394cce2cc6f300376e0d22da0623fa3e1abc0e3960c8606e54c","c-4EJ4HRNL.js":"34f8e9c4fb0ccb968f31838c397d162fa44843fdb099e0f74e220c9927206710","c-MZKB7EL4.js":"2609c863dbfdad9e5b53887b78ab0c33f7de6e6b8c90ea701d3b4cd955d23f97","c-3QY6UO7K.js":"27546701ab4e1ae5b8cde962c18d532cf7cd3e362635b2195be68b18c1f70319","c-GRVDTFLT.js":"d3793f5d8fdb2ac3b1737f55d748fa574cc281725b147689dac322e5e5676f45"},REQ=["./","manifest.webmanifest","icon-192.png","app-E6SKTOAH.js","c-PHLEIAJR.js","c-7I2NQ63A.js","c-EG2FS7T7.js","c-VKPHCGHY.js","c-TENEKCJ6.js","c-GFU3NSAX.js","c-GXYRG5RS.js","c-N7Z2WIAD.js","c-MLC5LSVW.js","c-4EJ4HRNL.js","c-MZKB7EL4.js","c-3QY6UO7K.js","c-GRVDTFLT.js"],OPT=["icon-512.png","c-5UNC6GNR.js","c-OTG5NBQQ.js","c-LGFJ6VS5.js","c-GXA4OZWS.js","c-DUOWW3EK.js","c-D25QR5FZ.js","c-S4JKHFPL.js","c-ODYX6PUD.js","c-QQQYMHLS.js","c-CP5KTNPA.js","c-S72IT7H3.js","c-YMOGIYYL.js","c-AXLSLIKR.js","c-P5UYLUUP.js","c-NK3OJHAR.js","c-QASS65W2.js","c-2VPZ4SZ7.js","c-VPEBMH4T.js","c-ETY3R5SZ.js","c-X2JAFJ3I.js","c-RUM7BL5S.js","c-BTH2GLFA.js","c-WOG4Z6BN.js","c-PQZ6CCY4.js"],
 get=u=>(/^(app|c|isle)-[0-9A-Za-z]+\.js$/.test(u)?caches.match(u):Promise.resolve()).then(m=>m||fetch(new Request(u,{cache:'reload'})).then(r=>{if(!r.ok)throw new Error(u);return r}));
-self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(REQ.map(u=>get(u).then(r=>c.put(u,r)))).then(()=>Promise.allSettled(OPT.map(u=>get(u).then(r=>c.put(u,r)))))).then(()=>self.skipWaiting()))});
+const matches=async(u,r)=>{
+ if(!r||!r.ok||r.redirected)return false;
+ const bytes=await r.clone().arrayBuffer();
+ const d=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+ return Array.from(d,n=>n.toString(16).padStart(2,'0')).join('')===HASH[u]
+};
+async function install(){
+ // 必需项全部校验成功才开始写。首页最后写，失败时保留原本已存在的可用缓存。
+ const files=await Promise.all(REQ.map(async u=>{
+  let r=await get(u);
+  if(!await matches(u,r)){
+   r=await fetch(new Request(u,{cache:'no-store'}));
+   if(!await matches(u,r))throw new Error('启动文件不匹配 '+u)
+  }
+  return [u,r]
+ }));
+ const fresh=!await caches.has(C);
+ const c=await caches.open(C);
+ try{
+  await Promise.all(files.slice(1).map(([u,r])=>c.put(u,r)));
+  await c.put(...files[0])
+ }catch(err){if(fresh)await caches.delete(C);throw err}
+ await Promise.allSettled(OPT.map(u=>get(u).then(r=>c.put(u,r))));
+ await self.skipWaiting()
+}
+self.addEventListener('install',e=>e.waitUntil(install()));
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&mine(k)).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 // 有网时每次都向网站核对（no-cache），不吃浏览器那 10 分钟的缓存，发布的新版下次打开就拿到；没网时才用存着的。
-// 打开 app（导航请求）时网络 3.5 秒还没回就先用存着的那份：地铁里、信号一格时不再白屏干等；网络回来的新版照样存下，下次打开就是新的。
+// 导航等网络最多 3.5 秒。新首页只能由安装完成的新版接管，不能把旧缓存的启动页换成尚未安装完成的版本。
 // 只有打开页面时才拿首页兜底，别的文件（光影、图标）取不到就算取不到，不拿一页 HTML 冒充
 // 正式版的缓存不接管测试服（beta/）的请求；退回缓存时只在自己这一家的缓存里找，正式版和测试服不会串。打开页面（带 ?add= 之类参数的也一样）统一存在 './' 这一个键下
 self.addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url);if(q.method!=='GET'||u.origin!==location.origin)return;if(!B&&/^beta\d*\//.test(u.pathname.slice(new URL(self.registration.scope).pathname.length)))return;if(u.pathname.endsWith('/gpt-status.json'))return;const nav=q.mode==='navigate';
 // 文件名带内容指纹的脚本和光影文件内容永远不变：缓存里有就直接用（网慢时不卡在这里），没有才去网站取
 if(/\/((app|c|isle)-[0-9A-Za-z]+\.js|bake-[\w-]+\.bin)$/.test(u.pathname)){e.respondWith(caches.open(C).then(c=>c.match(q,{ignoreSearch:true})).then(m=>m||caches.match(q,{ignoreSearch:true})).then(m=>m||fetch(q).then(r=>{if(r.ok){const cp=r.clone();e.waitUntil(caches.open(C).then(c=>c.put(q,cp)).catch(()=>{}))}return r})));return}
-const net=()=>fetch(q.url,{cache:'no-cache',credentials:'same-origin'}).then(r=>{if(r.ok&&!r.redirected){const cp=r.clone();e.waitUntil(caches.open(C).then(c=>c.put(nav?'./':q,cp)).catch(()=>{}))}return r.redirected?new Response(r.body,{status:r.status,statusText:r.statusText,headers:r.headers}):r});
+const net=()=>fetch(q.url,{cache:'no-cache',credentials:'same-origin'}).then(async r=>{
+ if(nav){
+  const scope=new URL(self.registration.scope).pathname;
+  if(u.pathname!==scope&&u.pathname!==scope+'index.html')return r;
+  if(!await matches('./',r)){
+   const saved=await old();
+   if(saved)return saved;
+   return Response.error()
+  }
+ }else if(r.ok&&!r.redirected){
+  const cp=r.clone();e.waitUntil(caches.open(C).then(c=>c.put(q,cp)).catch(()=>{}))
+ }
+ return r.redirected?new Response(r.body,{status:r.status,statusText:r.statusText,headers:r.headers}):r
+});
 const old=()=>caches.open(C).then(c=>(nav?c.match('./'):c.match(q,{ignoreSearch:true})));
 e.respondWith(new Promise(res=>{let done=false;const fin=r=>{if(!done){done=true;clearTimeout(t);res(r)}};const t=nav?setTimeout(()=>old().then(m=>{if(m)fin(m)}),3500):0;
 net().then(r=>{if(r.ok)return fin(r);old().then(m=>fin(m||r))},()=>old().then(m=>fin(m||Response.error())))}))});
